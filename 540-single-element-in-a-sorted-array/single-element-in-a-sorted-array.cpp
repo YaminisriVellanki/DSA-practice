@@ -1,20 +1,11 @@
 class Solution {
 public:
     int singleNonDuplicate(vector<int>& nums) {
-        unordered_map<int,int>mp;
-        for(int x:nums)
-        {
-            mp[x]++;
-        }
-        for(auto it:nums)
-        {
-            if(mp[it]==1)
-            {
-                return it;
+            int x=nums[0];
+            for(int i=1;i<nums.size();i++){
+                x=x^nums[i];
             }
-        }
-
-  return -1;
+            return x;
 
         
     }
